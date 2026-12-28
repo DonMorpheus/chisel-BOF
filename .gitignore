@@ -5,3 +5,4 @@ __pycache__/
 /deps/
 *.exe
 *.tmp
+ObjectFiles/*.o

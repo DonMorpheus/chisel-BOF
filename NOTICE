@@ -1,0 +1,22 @@
+chisel-BOF
+==========
+
+chisel-BOF is a Maelstrom / Havoc-compatible Coffee COFF port of chisel-bof:
+
+  Upstream:  https://github.com/ctrgrb/chisel-bof
+  Commit:    e6b24c33e2207e70fe6cd834101a662f6a74f4d5
+  License:   MIT ("Copyright (c) 2026 chisel-bof contributors")
+
+  chisel protocol and remotes semantics come from chisel:
+  https://github.com/jpillora/chisel — MIT License, Copyright (c) 2013 Jaime Pillora.
+
+  TLS / crypto is provided by Mbed TLS 3.6.7 (https://github.com/Mbed-TLS/mbedtls).
+  Mbed TLS 3.x is dual-licensed under Apache-2.0 OR GPL-2.0-or-later. This project
+  chooses and distributes Mbed TLS code (and the prebuilt .o that contains compiled
+  Mbed TLS objects) under the Apache-2.0 license. Full Apache-2.0 text:
+  LICENSES/Apache-2.0.txt. `build.sh` downloads Mbed TLS v3.6.7 from GitHub at build
+  time and verifies sha256 7312b70b067b6a271961c8d36c3b8f9ba3e86fe6b26f18af13cd70430ee52ed1.
+
+Local port modifications relative to upstream chisel-bof are documented as
+patches in src/stock_coffee.patch and src/sshtun_coffee.patch and in README.md
+(section "What had to change for CoffeeLdr").

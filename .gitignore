@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+*.pyo
+/build/
+/deps/
+*.exe
+*.tmp

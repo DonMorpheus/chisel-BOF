@@ -1,0 +1,68 @@
+--- a/src/sshtun.c
++++ b/src/sshtun.c
+@@ -17,7 +17,7 @@
+ #ifdef DIAG_MARK
+ char stock_log[4194304];
+ static size_t dlp;
+-extern unsigned long long GetTickCount64(void);
++__declspec(dllimport) extern unsigned long long GetTickCount64(void);
+ static void slogw(const char *f,...)
+ {
+   const char *p=f; char *o=stock_log; size_t i=dlp;
+@@ -46,7 +46,7 @@
+ }
+ #define SLOG(...) slogw(__VA_ARGS__)
+ #ifdef DIAG_MARK
+-extern unsigned long long GetTickCount64(void);
++__declspec(dllimport) extern unsigned long long GetTickCount64(void);
+ static int sl_close(int fd){ SLOG("close fd=%d u=%u",fd,(unsigned)GetTickCount64());
+ #undef closesocket
+   { int r=closesocket(fd);
+@@ -78,11 +78,11 @@
+ #include <stddef.h>
+ #include "chisel_crypto.h"
+ 
+-extern int WSAGetLastError(void);
+-extern int send(int, const char *, int, int);
+-extern int recv(int, char *, int, int);
+-extern int closesocket(int);
+-extern int shutdown(int, int);
++__declspec(dllimport) extern int WSAGetLastError(void);
++__declspec(dllimport) extern int send(int, const char *, int, int);
++__declspec(dllimport) extern int recv(int, char *, int, int);
++__declspec(dllimport) extern int closesocket(int);
++__declspec(dllimport) extern int shutdown(int, int);
+ /* host-file contract (stock.c, defined above this include):
+  *   now_ms() -> monotonic ms (GetTickCount64)
+  *   sock_timeo(sd, ms) -> SO_RCVTIMEO/SO_SNDTIMEO; ms==0 clears both
+@@ -179,7 +179,8 @@
+ static uint8_t key_w[64],key_r[64];
+ static int st_w,st_r;
+ static uint32_t seq_w,seq_r;
+-static uint8_t wirebuf[WB_N];
++static uint8_t *wirebuf_p = 0;
++#define wirebuf wirebuf_p
+ 
+ static void mk_nonce(uint8_t nonce[12],uint32_t seq){ int i; for(i=0;i<8;i++) nonce[i]=0; tput32(nonce+8,seq); }
+ static int sb_pull(void *ctx,size_t n);
+@@ -673,7 +674,19 @@
+ 	int used;
+ 	int eof_sent, wr_closed, wait_eof;   /* 96 sent / 96 received / target EOF but pend still queued */
+ };
+-static struct channel chs[CH_N];
++static struct channel *chs_p = 0;
++#define chs chs_p
++static int tun_bufs_ensure(void){
++    if(wirebuf_p && chs_p) return 1;
++    /* VirtualAlloc via extern decl compatible with stock_coffee.h */
++    {
++        __declspec(dllimport) extern void *__stdcall VirtualAlloc(void *, unsigned long long, unsigned long, unsigned long);
++        wirebuf_p = (uint8_t *)VirtualAlloc(0, (unsigned long long)WB_N, 0x3000, 0x04);
++        chs_p = (struct channel *)VirtualAlloc(0, (unsigned long long)(sizeof(struct channel) * (size_t)CH_N), 0x3000, 0x04);
++        if(!wirebuf_p || !chs_p) return 0;
++    }
++    return 1;
++}
+ static struct channel *C;    /* the channel the helpers below are working on */
+ 
+ static int ch_eof(struct channel *c,void *ctx);   /* defined below with the channel helpers */

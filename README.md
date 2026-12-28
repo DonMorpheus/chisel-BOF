@@ -25,7 +25,7 @@ Havoc and Cobalt Strike sections below explain what was checked locally vs what 
 
 ## Quick start (prebuilt)
 
-A ready-to-use prebuilt object is committed at [`ObjectFiles/chisel-bof.coffee.x64.o`](ObjectFiles/chisel-bof.coffee.x64.o) — you don't need mingw or Mbed TLS to use it.
+A ready-to-use prebuilt object is committed at [`[Releases/objects](https://github.com/DonMorpheus/chisel-BOF/releases/tag/objects) (`chisel-bof.coffee.x64.o`, `SHA256SUMS`)`]([Releases/objects](https://github.com/DonMorpheus/chisel-BOF/releases/tag/objects) (`chisel-bof.coffee.x64.o`, `SHA256SUMS`)) — you don't need mingw or Mbed TLS to use it.
 
 ### 1. Start a TLS chisel server
 
@@ -132,7 +132,7 @@ For **Maelstrom `dotnet inline-execute`** the `UetMode=0` requirement is even st
 
 The repository includes [`chisel-bof.cna`](chisel-bof.cna) so Cobalt Strike operators can load the prebuilt `.o` directly without Maelstrom's Python script host. Built per the official Aggressor BOF pattern (`openf`/`readb` via `script_resource`, `bof_pack`, `beacon_inline_execute` — see the [Cobalt Strike BOF + Aggressor documentation](https://hstechdocs.helpsystems.com/manuals/cobaltstrike/current/userguide/content/topics/beacon-object-files_with-aggressor-script.htm)).
 
-1. Clone or download this repo keeping the layout (`chisel-bof.cna` next to `ObjectFiles/chisel-bof.coffee.x64.o`).
+1. Clone or download this repo keeping the layout (`chisel-bof.cna` next to `[Releases/objects](https://github.com/DonMorpheus/chisel-BOF/releases/tag/objects) (`chisel-bof.coffee.x64.o`, `SHA256SUMS`)`).
 2. In Cobalt Strike client: **Cobalt Strike → Script Manager → Load → `chisel-bof.cna`**.
 3. On an **x64 Beacon** run:
    ```text
@@ -186,7 +186,7 @@ Requirements on Kali/Debian: `x86_64-w64-mingw32-gcc`, `x86_64-w64-mingw32-ld` (
 - downloads pinned **Mbed TLS v3.6.7** from GitHub and checks SHA256 (`7312b70b067b6a271961c8d36c3b8f9ba3e86fe6b26f18af13cd70430ee52ed1`);
 - compiles Mbed TLS `library/*.c` (minus `platform.c`) plus the port files with mingw (`-fpic -fno-stack-protector -mno-stack-arg-probe` etc.);
 - links everything with `ld -r` against `libgcc.a` into one object;
-- runs `tools/map_and_audit.py` to produce `ObjectFiles/chisel-bof.coffee.x64.o` and fails on any failed structural audit.
+- runs `tools/map_and_audit.py` to produce `[Releases/objects](https://github.com/DonMorpheus/chisel-BOF/releases/tag/objects) (`chisel-bof.coffee.x64.o`, `SHA256SUMS`)` and fails on any failed structural audit.
 
 ---
 

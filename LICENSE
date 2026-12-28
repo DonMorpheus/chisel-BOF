@@ -21,17 +21,4 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
----
-
-Third-party components and bundled binary attribution:
-
-1. Derived from chisel-bof (https://github.com/ctrgrb/chisel-bof), MIT License
-   ("Copyright (c) 2026 chisel-bof contributors"). Upstream commit used for the
-   port: e6b24c33e2207e70fe6cd834101a662f6a74f4d5. See NOTICE and src/*.patch.
-2. Implements chisel v3 wire protocol (https://github.com/jpillora/chisel),
-   MIT License, Copyright (c) 2013 Jaime Pillora.
-3. Prebuilt ObjectFiles/chisel-bof.coffee.x64.o statically includes Mbed TLS
-   3.6.7 (https://github.com/Mbed-TLS/mbedtls), dual-licensed under Apache-2.0
-   OR GPL-2.0-or-later. This project distributes Mbed TLS under the Apache-2.0
-   license option; see LICENSES/Apache-2.0.txt and NOTICE. Mbed TLS is fetched
-   by build.sh at build time (sha256-pinned) and is not vendored in this repo.
+Third-party components and bundled binary attribution: see NOTICE and LICENSES/Apache-2.0.txt.
